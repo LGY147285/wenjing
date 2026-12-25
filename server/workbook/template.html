@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f3eee3">
+  <meta name="description" content="问径离线学习练习册：先写六问，再解一题。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23203c32'/%3E%3Ccircle cx='43' cy='42' r='12' fill='%23bf5137'/%3E%3Ctext x='18' y='43' font-size='34' font-family='serif' font-weight='700' fill='%23f7f1e4'%3E%E9%97%AE%3C/text%3E%3C/svg%3E">
+  <title>__TITLE__</title>
+  <style>__STYLES__</style>
+</head>
+<body>
+  <a class="wj-skip" href="#main">跳到正文</a>
+  <header class="wj-topbar" id="topbar">
+    <div class="wj-topbar-inner">
+      <button class="wj-brand" id="brandButton" type="button" aria-label="回到卷首">
+        <span class="wj-logo" aria-hidden="true">问</span>
+        <span class="wj-brand-text"><strong>问径</strong><small>WENJING</small></span>
+      </button>
+      <div class="wj-topbar-mid" id="topbarMid"></div>
+      <div class="wj-topbar-actions">
+        <span class="wj-save" id="saveStatus" aria-live="polite"></span>
+        <button class="wj-textbtn" id="reportNavButton" type="button">学习报告</button>
+        <button class="wj-settings-button" id="settingsButton" type="button" aria-haspopup="dialog">设置</button>
+      </div>
+    </div>
+  </header>
+  <div class="wj-storage-warning" id="storageWarning" role="alert" hidden>
+    当前浏览器不允许本地存储。刷新页面会丢失记录，请到「设置」里导出学习记录作为备份。
+  </div>
+  <main id="main" class="wj-main" tabindex="-1"></main>
+  <div class="wj-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="wj-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="wj-dialog-card">
+      <header class="wj-dialog-head">
+        <div>
+          <span class="wj-overline">SETTINGS</span>
+          <h2 id="settingsTitle">本卷设置</h2>
+        </div>
+        <button class="wj-icon-button" id="closeSettingsButton" type="button" aria-label="关闭设置">关闭</button>
+      </header>
+
+      <section class="wj-dialog-section">
+        <div class="wj-section-line">
+          <h3>AI 深化评估</h3>
+          <span class="wj-badge wj-badge-outline">可选</span>
+        </div>
+        <p>本地六问匹配与掌握度评估始终可用，不需要联网。AI 精评和 AI 整卷复盘是额外的一层反馈，需要「问径」平台正在运行，并且平台里已经配置可用的 API。</p>
+        <label class="wj-field-label" for="platformUrlInput">问径平台服务地址</label>
+        <div class="wj-url-row">
+          <input id="platformUrlInput" class="wj-input" type="url" spellcheck="false" placeholder="http://127.0.0.1:4318" autocomplete="off">
+          <button id="savePlatformButton" class="wj-btn wj-btn-small wj-btn-secondary" type="button">保存地址</button>
+        </div>
+        <div class="wj-platform-row">
+          <button id="checkPlatformButton" class="wj-textbtn wj-textbtn-dark" type="button">检查连接</button>
+          <span id="platformStatus" class="wj-platform-status" aria-live="polite">尚未检查。</span>
+        </div>
+        <p class="wj-fineprint">API Key 由平台在自己的设置中保存，不会写入这份 HTML。导出的离线文件不含任何 Key。使用 AI 时，题目、你的六问与作答会发送给你配置的模型服务商。</p>
+      </section>
+
+      <section class="wj-dialog-section">
+        <div class="wj-section-line">
+          <h3>学习记录</h3>
+          <span class="wj-badge wj-badge-outline">只在本机</span>
+        </div>
+        <p>六问、作答、评估和整卷报告都会自动保存在当前浏览器中。换电脑或清理浏览器前，请先导出一份 JSON 记录。</p>
+        <div class="wj-dialog-actions">
+          <button id="exportRecordButton" class="wj-btn wj-btn-small wj-btn-secondary" type="button">导出记录</button>
+          <button id="importRecordButton" class="wj-btn wj-btn-small wj-btn-secondary" type="button">导入记录</button>
+          <button id="resetRecordButton" class="wj-btn wj-btn-small wj-btn-quiet-danger" type="button">重置本卷</button>
+        </div>
+        <p class="wj-fineprint">本地匹配使用关键词与词面重合度，不能替代教师判断或正式测评。它帮你找到值得回看的线索，不给你贴标签。</p>
+      </section>
+
+      <footer class="wj-dialog-foot">
+        <span>问径 · 单文件离线学习册</span>
+        <span>所有题目、解析和评估规则都封装在这一份 HTML 里</span>
+      </footer>
+    </div>
+  </dialog>
+  <input type="file" id="importRecordInput" accept=".json,application/json" hidden aria-hidden="true">
+  <noscript>这份离线练习册需要启用 JavaScript 才能使用。请启用后重新打开。</noscript>
+
+  <script id="examData" type="application/json">__DATA__</script>
+  <script>__SCRIPT__</script>
+</body>
+</html>
